@@ -7,6 +7,8 @@ urlpatterns = [
     # Dashboard
      
     path('', views.dashboard, name='dashboard'),
+  
+
     
 
     # Academic Structure
