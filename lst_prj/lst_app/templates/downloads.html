@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Downloaded Materials</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+        }
+        table{
+            width: 80%;
+            border-collapse: collapse;
+        }
+        th, td{
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th{
+            background: #f5f5f5;
+        }
+        a{
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Downloads</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>File</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for m in materials %}
+        <tr>
+            <td>{{ m.title }}</td>
+            <td>{{ m.subject.name }}</td>
+            <td>
+                <a href="{{ m.file.url }}" download>Download</a>
+            </td>
+            <td>
+                <a href="{% url 'delete_material' m.id %}"
+                    onclick="return confirm('Delete this file?')"
+                    style="color:red;">
+                    ❌ Delete
+                </a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="4">No downloads found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

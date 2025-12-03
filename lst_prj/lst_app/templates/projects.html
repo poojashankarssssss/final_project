@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Titles</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        .project-card {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        .project-actions a {
+            margin-right: 12px;
+        }
+        .upload-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 14px;
+            background: royalblue;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🔥 Project Titles</h2>
+
+    {% if projects %}
+        {% for p in projects %}
+            <div class="project-card">
+
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.description }}</p>
+
+                <div class="project-actions">
+                    📥 <a href="{{ p.file.url }}" download>Download Project</a>
+
+                    {% if user.is_authenticated %}
+                        | ❌ <a href="{% url 'delete_project' p.id %}" style="color:red;">
+                            Delete
+                        </a>
+                    {% endif %}
+                </div>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No projects uploaded yet.</p>
+    {% endif %}
+
+    <a class="upload-btn" href="{% url 'upload_project' %}">Upload New Project</a>
+
+</body>
+</html>

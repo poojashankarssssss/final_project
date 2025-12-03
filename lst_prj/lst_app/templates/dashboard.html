@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DS Resource Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #0a0f24;
+            color: #fff;
+        }
+
+        header {
+            padding: 25px 40px;
+            font-size: 38px;
+            font-weight: bold;
+            background: linear-gradient(90deg,#6a11cb,#2575fc);
+        }
+
+        .sub-title {
+            font-size: 14px;
+            margin-left: 40px;
+            opacity: .8;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .search-input {
+            width: 60%;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .cards {
+            margin: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #11182f;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .value {
+            font-size: 36px;
+            color: #02f8d3;
+            margin-top: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 50px 40px;
+        }
+
+        .menu-card {
+            background: #151c35;
+            border-radius: 14px;
+            padding: 22px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .menu-card:hover {
+            background: #1d2543;
+        }
+
+        .menu-title {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>DS RESOURCE HUB</header>
+<div class="sub-title">AI Powered Academic Resource Portal</div>
+
+<!-- 🔍 Search -->
+<div class="search-container">
+    <input class="search-input" placeholder="Search materials, subjects, semesters...">
+</div>
+
+<!-- 📊 Stats -->
+<div class="cards">
+    <div class="card">
+        <div class="title">Total Materials 📦</div>
+        <div class="value">{{ total_materials }}</div>
+    </div>
+
+    <div class="card">
+        <div class="title">Notes 📘</div>
+        <div class="value">{{ total_notes }}</div>
+    </div>
+
+    <div class="card">
+        <div class="title">Question Papers 📄</div>
+        <div class="value">{{ total_question_papers }}</div>
+    </div>
+</div>
+
+<!-- 🔗 Menu -->
+<div class="menu-grid">
+
+    <!-- Schemes -->
+    <a href="{% url 'scheme_list' %}">
+        <div class="menu-card">
+            <div class="menu-title">📚 Schemes</div>
+            <div>Browse curriculum & study plans</div>
+        </div>
+    </a>
+
+    <!-- Downloads -->
+    <a href="{% url 'downloads' %}">
+        <div class="menu-card">
+            <div class="menu-title">📥 Downloads</div>
+            <div>Students can access & download material</div>
+        </div>
+    </a>
+
+    <!-- FACULTIES -->
+    <a href="https://aitckm.edu.in/ds/faculties-ds/" target="_blank" rel="noopener noreferrer">
+        <div class="menu-card">
+            <div class="menu-title">👨‍🏫 Faculty</div>
+            <div>View all teachers & details</div>
+        </div>
+    </a>
+
+    <!-- Project Titles -->
+    <a href="{% url 'project_titles' %}">
+        <div class="menu-card">
+            <div class="menu-title">⭐ Project Titles</div>
+            <div>Find Mini/Major Project Ideas</div>
+        </div>
+    </a>
+
+    <!-- Subjects -->
+    <a href="{% url 'scheme_list' %}">
+        <div class="menu-card">
+            <div class="menu-title">📘 Subjects</div>
+            <div>Detailed subject-wise resources</div>
+        </div>
+    </a>
+
+    <!-- Semesters -->
+    <a href="{% url 'scheme_list' %}">
+        <div class="menu-card">
+            <div class="menu-title">🔢 Semesters</div>
+            <div>Select semester & explore subjects</div>
+        </div>
+    </a>
+
+    <!-- Upload Materials -->
+    <a href="{% url 'upload_material' 1 %}">
+        <div class="menu-card">
+            <div class="menu-title">⬆️ Upload Materials</div>
+            <div>Faculty can contribute content</div>
+        </div>
+    </a>
+
+    <!-- 🌐 WEBSITE CARD (New Added Card) -->
+    <a href="https://sites.google.com/view/ds-resource-hub/home" target="_blank">
+        <div class="menu-card" style="background:#1d2333; border:1px solid #2a3245;">
+            <div class="menu-title">🌐 Website</div>
+            <div>Open DS Resource Hub Website</div>
+        </div>
+    </a>
+
+</div>
+
+</body>
+</html>
