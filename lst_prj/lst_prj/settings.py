@@ -22,7 +22,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------
 SECRET_KEY = 'django-insecure-change-this-key'
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['final-project-ei5h.onrender.com', 'localhost', '127.0.0.1']
+
 
 # ---------------------------------------------------------
 # INSTALLED APPS

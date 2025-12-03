@@ -5,7 +5,9 @@ from . import views
 
 urlpatterns = [
     # Dashboard
+     
     path('', views.dashboard, name='dashboard'),
+    
 
     # Academic Structure
     path('schemes/', views.scheme_list, name='scheme_list'),

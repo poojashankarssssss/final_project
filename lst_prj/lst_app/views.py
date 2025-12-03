@@ -6,6 +6,10 @@ from django.db.models import Q
 from .models import Scheme, Semester, Subject, StudyMaterial, Project
 from .forms import StudyMaterialForm, ProjectForm
 
+from django.shortcuts import render
+
+def dashboard(request):
+    return render(request, 'dashboard.html')
 
 # ============================
 # DASHBOARD
